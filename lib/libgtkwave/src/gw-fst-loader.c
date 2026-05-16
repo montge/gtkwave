@@ -709,7 +709,7 @@ static GwDumpFile *gw_fst_loader_load(GwLoader *loader, const char *fname, GErro
     self->mvlfacs = g_new0(GwFac, numfacs);
     self->mvlfacs_rvs_alias = g_new0(fstHandle, numfacs);
 
-    fprintf(stderr, FST_RDLOAD "Processing %lu facs.\n", numfacs);
+    fprintf(stderr, FST_RDLOAD "Processing %" G_GUINT64_FORMAT " facs.\n", numfacs);
     // TODO: update splash
     // /* SPLASH */ splash_sync(1, 5);
 

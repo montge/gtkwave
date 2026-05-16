@@ -451,7 +451,7 @@ static void find_edit_cb(GtkWidget *self, gpointer no_skip)
     } else {
         search_string = strdup(t);
     }
-    tr_search_forward(search_string, (gboolean)no_skip);
+    tr_search_forward(search_string, (gboolean)GPOINTER_TO_INT(no_skip));
 }
 
 static void toggle_callback(GtkWidget *widget)

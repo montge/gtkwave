@@ -53,6 +53,7 @@ static void handle_line(WcpServer *server, const char *line)
 
 static void read_line_async_callback(GObject *source, GAsyncResult *result, gpointer user_data)
 {
+    (void)source;
     WcpServer *server = (WcpServer *)user_data;
     GError *error = NULL;
     

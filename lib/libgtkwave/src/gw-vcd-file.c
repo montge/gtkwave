@@ -142,7 +142,7 @@ static void add_histent_vector(GwVcdFile *self, GwTime tim, GwNode *n, guint8 *v
             //              gw_bit_to_char(n->curr->v.h_val),
             //              ch));
             g_free(n->curr->v.h_vector);
-            n->curr->v.h_vector = vector; /* we have a glitch! */
+            n->curr->v.h_vector = (char *)vector; /* we have a glitch! */
 
             if (!(n->curr->flags & GW_HIST_ENT_FLAG_GLITCH)) {
                 n->curr->flags |= GW_HIST_ENT_FLAG_GLITCH; /* set the glitch flag */
@@ -150,7 +150,7 @@ static void add_histent_vector(GwVcdFile *self, GwTime tim, GwNode *n, guint8 *v
         } else {
             GwHistEnt *he = gw_hist_ent_factory_alloc(self->hist_ent_factory);
             he->time = tim;
-            he->v.h_vector = vector;
+            he->v.h_vector = (char *)vector;
 
             n->curr->next = he;
             n->curr = he;

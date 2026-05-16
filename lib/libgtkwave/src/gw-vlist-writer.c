@@ -28,15 +28,11 @@ static GParamSpec *properties[N_PROPERTIES];
 
 static void gw_vlist_writer_dispose(GObject *object)
 {
-    GwVlistWriter *self = GW_VLIST_WRITER(object);
-
     G_OBJECT_CLASS(gw_vlist_writer_parent_class)->dispose(object);
 }
 
 static void gw_vlist_writer_finalize(GObject *object)
 {
-    GwVlistWriter *self = GW_VLIST_WRITER(object);
-
     // TODO: free vlist and packer
 
     G_OBJECT_CLASS(gw_vlist_writer_parent_class)->finalize(object);
@@ -107,6 +103,7 @@ static void gw_vlist_writer_class_init(GwVlistWriterClass *klass)
 
 static void gw_vlist_writer_init(GwVlistWriter *self)
 {
+    (void)self;
 }
 
 GwVlistWriter *gw_vlist_writer_new(gint compression_level, gboolean prepack)

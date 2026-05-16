@@ -130,7 +130,6 @@ int evcd_main(char *vname)
     FILE *f;
     char *buf = NULL;
     size_t glen;
-    int line = 0;
     ssize_t ss;
     JRB node;
     char bin_fixbuff[32769];
@@ -154,7 +153,6 @@ int evcd_main(char *vname)
         if (ss == -1) {
             break;
         }
-        line++;
 
         if (!strncmp(buf, "$var", 4)) {
             char *st = strtok(buf + 5, " \t");
@@ -206,7 +204,7 @@ int evcd_main(char *vname)
 
             node = jrb_find_int(vcd_ids, hash);
             if (!node) {
-                Jval val;
+                Jval val = {0};
                 jrb_insert_int(vcd_ids, hash, val)->val2.i = len;
             }
 
@@ -234,7 +232,6 @@ int evcd_main(char *vname)
             if (ss == -1) {
                 break;
             }
-            line++;
             pnt = buf;
             printf("$timescale\n%s$end\n", pnt);
         } else if (!strncmp(buf, "$date", 5)) {
@@ -243,7 +240,6 @@ int evcd_main(char *vname)
             if (ss == -1) {
                 break;
             }
-            line++;
             pnt = buf;
             printf("$date\n%s$end\n", pnt);
         } else if (!strncmp(buf, "$version", 8)) {
@@ -252,7 +248,6 @@ int evcd_main(char *vname)
             if (ss == -1) {
                 break;
             }
-            line++;
             pnt = buf;
             printf("$version\n%s$end\n", pnt);
         }

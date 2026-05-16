@@ -73,7 +73,9 @@ void free_outstanding(void)
 {
     void **t = (void **)GLOBALS->alloc2_chain;
     void **t2;
+#ifdef DEBUG_PRINTF
     int ctr = 0;
+#endif
 
 #ifdef DEBUG_PRINTF
     printf("\n*** cleanup ***\n");
@@ -85,7 +87,9 @@ void free_outstanding(void)
         t2 = (void **)*(t + 1);
         free(t);
         t = t2;
+#ifdef DEBUG_PRINTF
         ctr++;
+#endif
     }
 
     GLOBALS->alloc2_chain = NULL;

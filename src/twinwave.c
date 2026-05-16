@@ -41,10 +41,10 @@ static int use_embedded = 1;
 #else
 static int use_embedded = 0;
 #endif
-static int twinwayland = 0;
-static int is_x11_display = 0;
+static int twinwayland G_GNUC_UNUSED = 0;
+static int is_x11_display G_GNUC_UNUSED = 0;
 
-static int plug_removed(GtkWidget *widget, gpointer data)
+G_GNUC_UNUSED static int plug_removed(GtkWidget *widget, gpointer data)
 {
     (void)widget;
     (void)data;
@@ -86,7 +86,7 @@ int main(int argc, char **argv)
 #endif
 
 #ifndef __MINGW32__
-    GtkWidget *xsocket[2] = {NULL, NULL};
+    GtkWidget *xsocket[2] G_GNUC_UNUSED = {NULL, NULL};
     GtkWidget *main_vbox, *vpan;
 #endif
 

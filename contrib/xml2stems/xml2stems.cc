@@ -29,6 +29,7 @@
 #include <map>
 #include <stack>
 #include <queue>
+#include <vector>
 using namespace std;
 
 #define BUF_SIZ 65536
@@ -151,9 +152,9 @@ void xml2stems(FILE *fi, FILE *fo, int is_verilator_sim)
                             if (!oneline) {
                                 bQueue.push((*xmt)[string("name")]);
                                 if (fl && nam && nam[0]) {
-                                    char fl_dup[strlen(fl) + 1];
+                                    std::vector<char> fl_dup(strlen(fl) + 1);
                                     const char *s = fl;
-                                    char *d = fl_dup;
+                                    char *d = fl_dup.data();
                                     while (isalpha(*s)) {
                                         *(d++) = *(s++);
                                     }
@@ -161,12 +162,13 @@ void xml2stems(FILE *fi, FILE *fo, int is_verilator_sim)
 
                                     s+=loc_offset;
                                     unsigned int lineno = atoi(s);
-                                    const char *mnam = fId[fl_dup].c_str();
+                                    const char *mnam = fId[fl_dup.data()].c_str();
 
                                     fprintf(fo, "++ begin %s file %s line %d\n", nam, mnam, lineno);
 
-                                    char *genname = (char *)malloc(strlen(nam) + 32);
-                                    sprintf(genname, "%s:G%d", nam, geninst++);
+                                    size_t genname_sz = strlen(nam) + 32;
+                                    char *genname = (char *)malloc(genname_sz);
+                                    snprintf(genname, genname_sz, "%s:G%d", nam, geninst++);
                                     fprintf(fo,
                                             "++ comp %s type %s parent %s\n",
                                             genname,
@@ -216,9 +218,9 @@ void xml2stems(FILE *fi, FILE *fo, int is_verilator_sim)
 
                                 mId.push(nam);
 
-                                char fl_dup[strlen(fl) + 1];
+                                std::vector<char> fl_dup(strlen(fl) + 1);
                                 const char *s = fl;
-                                char *d = fl_dup;
+                                char *d = fl_dup.data();
                                 while (isalpha(*s)) {
                                     *(d++) = *(s++);
                                 }
@@ -226,7 +228,7 @@ void xml2stems(FILE *fi, FILE *fo, int is_verilator_sim)
 
                                 s += loc_offset;
                                 unsigned int lineno = atoi(s);
-                                const char *mnam = fId[fl_dup].c_str();
+                                const char *mnam = fId[fl_dup.data()].c_str();
                                 fprintf(fo,
                                         "++ module %s file %s lines %d - %d\n",
                                         nam,
@@ -314,9 +316,9 @@ void xml2stems(FILE *fi, FILE *fo, int is_verilator_sim)
                             if (fl && nam) {
                                 mId.push(nam);
 
-                                char fl_dup[strlen(fl) + 1];
+                                std::vector<char> fl_dup(strlen(fl) + 1);
                                 const char *s = fl;
-                                char *d = fl_dup;
+                                char *d = fl_dup.data();
                                 while (isalpha(*s)) {
                                     *(d++) = *(s++);
                                 }
@@ -324,7 +326,7 @@ void xml2stems(FILE *fi, FILE *fo, int is_verilator_sim)
 
                                 s += loc_offset;
                                 unsigned int lineno = atoi(s);
-                                const char *mnam = fId[fl_dup].c_str();
+                                const char *mnam = fId[fl_dup.data()].c_str();
                                 fprintf(fo,
                                         "++ udp %s file %s lines %d - %d\n",
                                         nam,

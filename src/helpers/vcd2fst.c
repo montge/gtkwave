@@ -419,7 +419,6 @@ int fst_main(char *vname, char *fstname)
     char *buf = NULL, *wbuf = NULL;
     size_t glen = 0;
     void *ctx;
-    int line = 0;
     int ss;
     fstHandle returnedhandle;
     JRB node;
@@ -515,8 +514,6 @@ int fst_main(char *vname, char *fstname)
         if (!ss) {
             break;
         }
-        line++;
-
         if (buf[0] != '$')
             continue;
         buf1 = buf + 1;
@@ -906,7 +903,6 @@ int fst_main(char *vname, char *fstname)
                 if (!ss) {
                     break;
                 }
-                line++;
                 sscanf(buf, "%" SCNd64, &tzero);
             }
 
@@ -933,7 +929,6 @@ int fst_main(char *vname, char *fstname)
                 if (!ss) {
                     break;
                 }
-                line++;
                 num = buf;
             }
 
@@ -1034,7 +1029,6 @@ int fst_main(char *vname, char *fstname)
                 if (!ss) {
                     break;
                 }
-                line++;
                 pnt = buf;
             }
 
@@ -1063,7 +1057,6 @@ int fst_main(char *vname, char *fstname)
                 if (!ss) {
                     break;
                 }
-                line++;
                 pnt = buf;
             }
 

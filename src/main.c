@@ -180,7 +180,7 @@ void kill_stems_browser(void)
     }
 }
 
-#ifdef WAVE_USE_XID
+#if defined(WAVE_USE_XID) && defined(GDK_WINDOWING_X11)
 static int plug_destroy(GtkWidget *widget, gpointer data)
 {
     (void)widget;

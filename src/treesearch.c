@@ -453,7 +453,6 @@ void select_tree_node(char *name)
             char *namecache = g_alloca(namlen + 1);
             char *name_end = name + namlen - 1;
             char *zap = name;
-            int depth = 1;
 
             strcpy(namecache, name);
             for (;;) {
@@ -490,7 +489,6 @@ void select_tree_node(char *name)
 
                         return;
                     } else {
-                        depth++;
                         GtkTreePath *path = gtk_tree_model_get_path(model, &iter);
                         XXX_create_sst_nodes_if_necessary(model, &iter, path);
                         gtk_tree_path_down(path);

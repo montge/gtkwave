@@ -1714,7 +1714,7 @@ static gint context_swapper(GtkWindow *w, GdkEvent *event, void *data)
             for (i = 0; i < GLOBALS->num_notebook_pages; i++) {
                 struct Global *test_g = (*GLOBALS->contexts)[i];
 
-                vp = (void **)(((char *)test_g) + (intptr_t)data);
+                vp = (void **)(void *)(((char *)test_g) + (intptr_t)data);
                 wcmp = (GtkWindow *)(*vp);
 
                 if (wcmp != NULL) {

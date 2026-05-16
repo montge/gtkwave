@@ -618,7 +618,7 @@ static gint motion_notify_event(GtkWidget *widget, GdkEventMotion *event)
     return (TRUE);
 }
 
-static void alternate_y_scroll(int delta)
+G_GNUC_UNUSED static void alternate_y_scroll(int delta)
 {
     printf("WARNING: alternalte_y_scroll disabled\n");
 #if 0
